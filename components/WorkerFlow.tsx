@@ -647,7 +647,10 @@ export const WorkerJobView: React.FC<WorkerJobViewProps> = ({ job, onBack, onUpd
                       const isVendorVerified = (processed === total && total > 0) && isVendorDelivered;
                       btnColorClass = isVendorVerified ? 'bg-green-50 border-green-100' : 'bg-red-50/70 border-red-100';
                       
-                      if (vendorReportStatus === 'not_delivered') { iconColorClass = 'text-red-500'; }
+                      if (vendorReportStatus === 'not_delivered') { 
+                        iconColorClass = 'text-red-500'; 
+                        btnColorClass = 'bg-red-100 border-red-200'; // turn standard card red when marked not delivered
+                      }
                       else if (isVendorDelivered) { iconColorClass = hasIssueInVendor ? 'text-red-500' : 'text-green-500'; }
                       else if (job.materialsVerified) { btnColorClass = 'bg-green-50 border-green-100'; }
                     }
